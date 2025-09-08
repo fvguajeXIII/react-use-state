@@ -1,35 +1,32 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
-import './App.css'
+import { useState } from 'react';
+import './App.css';
+import languages from './languages';
+
 
 function App() {
-  const [count, setCount] = useState(0)
+  // Stato per il linguaggio selezionato
+  const [selected, setSelected] = useState(languages[0]);
 
   return (
-    <>
-      <div>
-        <a href="https://vite.dev" target="_blank">
-          <img src={viteLogo} className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
+    <div className="container">
+      <h1>Linguaggi del Web</h1>
+      <div className="button-list">
+        {languages.map(lang => (
+          <button
+            key={lang.id}
+            onClick={() => setSelected(lang)}
+            style={{ margin: '0 8px', padding: '8px 16px', background: selected.id === lang.id ? '#61dafb' : '#eee', border: '1px solid #ccc', borderRadius: '4px', cursor: 'pointer' }}
+          >
+            {lang.title}
+          </button>
+        ))}
       </div>
-      <h1>Vite + React</h1>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
-        </button>
-        <p>
-          Edit <code>src/App.jsx</code> and save to test HMR
-        </p>
+      <div className="card" style={{ marginTop: '32px', padding: '24px', border: '1px solid #ddd', borderRadius: '8px', background: '#fff', maxWidth: '500px' }}>
+        <h2>{selected.title}</h2>
+        <p>{selected.description}</p>
       </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
-    </>
-  )
+    </div>
+  );
 }
 
 export default App
