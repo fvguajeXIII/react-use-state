@@ -10,7 +10,7 @@ function App() {
 
   return (
     <div className="container py-5">
-      <h1 className="mb-4 text-center">Learn Web Development</h1>
+      <h1 className="mb-4 text-center bg-light">Learn Web Development</h1>
       <div className="d-flex flex-wrap justify-content-center gap-2 mb-4">
         {languages.map(lang => (
           <LanguageButton
