@@ -1,30 +1,27 @@
 import { useState } from 'react';
-import './App.css';
 import languages from './languages';
+import LanguageDetail from './LanguageDetail';
+import LanguageButton from './LanguageButton';
 
 
 function App() {
   // Stato per il linguaggio selezionato
-  const [selected, setSelected] = useState(languages[0]);
+  const [selected, setSelected] = useState(null);
 
   return (
-    <div className="container">
-      <h1>Linguaggi del Web</h1>
-      <div className="button-list">
+    <div className="container py-5">
+      <h1 className="mb-4 text-center">Learn Web Development</h1>
+      <div className="d-flex flex-wrap justify-content-center gap-2 mb-4">
         {languages.map(lang => (
-          <button
+          <LanguageButton
             key={lang.id}
-            onClick={() => setSelected(lang)}
-            style={{ margin: '0 8px', padding: '8px 16px', background: selected.id === lang.id ? '#61dafb' : '#eee', border: '1px solid #ccc', borderRadius: '4px', cursor: 'pointer' }}
-          >
-            {lang.title}
-          </button>
+            lang={lang}
+            isSelected={selected && selected.id === lang.id}
+            onClick={setSelected}
+          />
         ))}
       </div>
-      <div className="card" style={{ marginTop: '32px', padding: '24px', border: '1px solid #ddd', borderRadius: '8px', background: '#fff', maxWidth: '500px' }}>
-        <h2>{selected.title}</h2>
-        <p>{selected.description}</p>
-      </div>
+      <LanguageDetail language={selected} />
     </div>
   );
 }
